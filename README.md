@@ -17,4 +17,4 @@ To replicate our results, carry out the following steps in order:
 
 7. Run supp.R.
 
-[[![DOI](https://zenodo.org/badge/github/1507656003.svg)](https://doi.org/10.5281/zenodo.25547847)](https://doi.org/10.5281/zenodo.25581580)
+[![DOI](https://zenodo.org/badge/github/1507656003.svg)](https://doi.org/10.5281/zenodo.25547847)(https://doi.org/10.5281/zenodo.25581580)

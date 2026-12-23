@@ -411,10 +411,10 @@ map_df <- data.frame(outcome_name = c(rep(c("T2_repent_index_std",
                                             "T2_depress_index_std",
                                             "T2_trauma_index_std",
                                             "T2_flourish_index_std"), each = 4)),
-                     comply_name = c(rep(c("weak_comp",
-                                           "mod_weak_comp",
-                                           "mod_strong_comp",
-                                           "strong_comp"), times = 10)),
+                     comply_name = c(rep(c("weak_comp_fb",
+                                           "mod_weak_comp_fb",
+                                           "mod_strong_comp_fb",
+                                           "strong_comp_fb"), times = 10)),
                      alpha = c(rep(0.05, 8), rep(0.05/10, 32)))
 
 map_list <- list(outcome_name_vec = map_df$outcome_name,
@@ -434,16 +434,14 @@ bounds_df <- pmap(map_df, function(outcome_name, comply_name, alpha) {
 }) %>%
   bind_rows()
 
-# reorder comply_type to be 
-
-bounds_df$comply_type <- fct_relevel(bounds_df$comply_type, "strong_comp", "mod_strong_comp",
-                                     "mod_weak_comp", "weak_comp")
+bounds_df$comply_type <- fct_relevel(bounds_df$comply_type, "strong_comp_fb", "mod_strong_comp_fb",
+                                     "mod_weak_comp_fb", "weak_comp_fb")
 
 bounds_df$comply_type <- fct_recode(bounds_df$comply_type,
-                                    "Weak" = "weak_comp",
-                                    "Mod-Weak" = "mod_weak_comp",
-                                    "Mod-Strong" = "mod_strong_comp",
-                                    "Strong" = "strong_comp")
+                                    "Weak" = "weak_comp_fb",
+                                    "Mod-Weak" = "mod_weak_comp_fb",
+                                    "Mod-Strong" = "mod_strong_comp_fb",
+                                    "Strong" = "strong_comp_fb")
 
 bounds_df$comply_type <- fct_relevel(bounds_df$comply_type, "Strong", "Mod-Strong",
                                      "Mod-Weak", "Weak")
@@ -522,7 +520,7 @@ bounds_df %>%
     geom_errorbarh(aes(xmin = lower_bound, xmax = upper_bound), linewidth = 3, width = 0,
                    color = desaturate(darken("#0072B2", .2), .3)) +
     scale_x_continuous(sec.axis = dup_axis(labels = NULL, name = NULL),
-                       limits = c(-2.1,2.3)) +
+                       limits = c(-2.1,2.6)) +
     theme_minimal_hgrid() +
     theme(axis.line.x = element_line(color = "black", linewidth = 0.7),
           axis.ticks.x = element_blank(),
@@ -541,7 +539,7 @@ bounds_df %>%
     geom_errorbarh(aes(xmin = lower_bound, xmax = upper_bound), linewidth = 3, width = 0,
                    color = desaturate(darken("#0072B2", .2), .3)) +
     scale_x_continuous(sec.axis = dup_axis(labels = NULL, name = NULL),
-                       limits = c(-2.1,2.3)) +
+                       limits = c(-2.1,2.6)) +
     theme_minimal_hgrid() +
     theme(axis.line.x = element_line(color = "black", linewidth = 0.7),
           axis.ticks.x = element_blank(),
@@ -561,7 +559,7 @@ bounds_df %>%
     geom_errorbarh(aes(xmin = lower_bound, xmax = upper_bound), linewidth = 3, width = 0,
                    color = desaturate(darken("#0072B2", .2), .3)) +
     scale_x_continuous(sec.axis = dup_axis(labels = NULL, name = NULL),
-                       limits = c(-2.1,2.3)) +
+                       limits = c(-2.1,2.6)) +
     theme_minimal_hgrid() +
     theme(axis.line.x = element_line(color = "black", linewidth = 0.7),
           axis.ticks.x = element_line(color = "black", linewidth = 0.7),
@@ -579,7 +577,7 @@ bounds_df %>%
     geom_errorbarh(aes(xmin = lower_bound, xmax = upper_bound), linewidth = 3, width = 0,
                    color = desaturate(darken("#0072B2", .2), .3)) +
     scale_x_continuous(sec.axis = dup_axis(labels = NULL, name = NULL),
-                       limits = c(-2.1,2.3)) +
+                       limits = c(-2.1,2.6)) +
     theme_minimal_hgrid() +
     theme(axis.line.x = element_line(color = "black", linewidth = 0.7),
           axis.ticks.x = element_line(color = "black", linewidth = 0.7),
@@ -652,7 +650,7 @@ YCD
     geom_errorbarh(aes(xmin = lower_bound, xmax = upper_bound), linewidth = 3, width = 0,
                    color = desaturate(darken("#0072B2", .2), .3)) +
     scale_x_continuous(sec.axis = dup_axis(labels = NULL, name = NULL),
-                       limits = c(-2.1,2.3)) +
+                       limits = c(-2.3,2.3)) +
     theme_minimal_hgrid() +
     theme(axis.line.x = element_line(color = "black", linewidth = 0.7),
           axis.ticks.x = element_blank(),
@@ -671,7 +669,7 @@ YCD
     geom_errorbarh(aes(xmin = lower_bound, xmax = upper_bound), linewidth = 3, width = 0,
                    color = desaturate(darken("#0072B2", .2), .3)) +
     scale_x_continuous(sec.axis = dup_axis(labels = NULL, name = NULL),
-                       limits = c(-2.1,2.3)) +
+                       limits = c(-2.3,2.3)) +
     theme_minimal_hgrid() +
     theme(axis.line.x = element_line(color = "black", linewidth = 0.7),
           axis.ticks.x = element_blank(),
@@ -691,7 +689,7 @@ YCD
     geom_errorbarh(aes(xmin = lower_bound, xmax = upper_bound), linewidth = 3, width = 0,
                    color = desaturate(darken("#0072B2", .2), .3)) +
     scale_x_continuous(sec.axis = dup_axis(labels = NULL, name = NULL),
-                       limits = c(-2.1,2.3)) +
+                       limits = c(-2.3,2.3)) +
     theme_minimal_hgrid() +
     theme(axis.line.x = element_line(color = "black", linewidth = 0.7),
           axis.ticks.x = element_line(color = "black", linewidth = 0.7),
@@ -709,7 +707,7 @@ YCD
     geom_errorbarh(aes(xmin = lower_bound, xmax = upper_bound), linewidth = 3, width = 0,
                    color = desaturate(darken("#0072B2", .2), .3)) +
     scale_x_continuous(sec.axis = dup_axis(labels = NULL, name = NULL),
-                       limits = c(-2.1,2.3)) +
+                       limits = c(-2.3,2.3)) +
     theme_minimal_hgrid() +
     theme(axis.line.x = element_line(color = "black", linewidth = 0.7),
           axis.ticks.x = element_line(color = "black", linewidth = 0.7),

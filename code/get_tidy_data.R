@@ -164,6 +164,25 @@ dat <- dat %>%
 
 dat <- dat %>%
   mutate(pro_dummy = ifelse(denom_clean == "Protestant", 1, 0))
+
+comp_vars <- c(
+  "strong_comp", "mod_strong_comp",
+  "mod_weak_comp", "weak_comp"
+)
+
+dat <- dat %>%
+  mutate(
+    across(
+      all_of(comp_vars),
+      ~ if_else(
+        coalesce(T2_missing == 0 & treat == 0, FALSE),
+        1,
+        .x
+      ),
+      .names = "{.col}_fb"
+    )
+  )
+
   
 ##  
 saveRDS(dat, here("data", "tidy_data.rds"))
